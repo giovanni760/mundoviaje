@@ -71,3 +71,5 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:7px 16px;bor
 .mongo .tabla h3{background:#15803d}.neo .tabla h3{background:#1e3a8a}.redis .tabla h3{background:#b91c1c}.tabla h3 small{color:#ffffffb0!important}
 @media(max-width:860px){.grid3{grid-template-columns:1fr 1fr}.dos{grid-template-columns:1fr}.fichas{grid-template-columns:1fr}}
 @media(max-width:600px){.grid3{grid-template-columns:1fr}}
+.usuario .salir{border:0;background:none;color:#fff;opacity:.75;cursor:pointer;font:600 12px Inter,sans-serif;margin-left:4px;padding:0}.usuario .salir:hover{opacity:1;text-decoration:underline}
+.error{background:#fbe7e1;color:#a2361b;border-radius:10px;padding:12px;font-size:14px;margin-top:14px}

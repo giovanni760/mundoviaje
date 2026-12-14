@@ -1,8 +1,14 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iniciar sesión · MundoViaje</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Cabin:wght@400;600;700&family=Source+Serif+4:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilos.css"></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Cabin:wght@400;600;700&family=Source+Serif+4:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="estilos.css"><script src="auth.js"></script></head><body>
 <header><div class="w"><a class="marca" href="index.html">Mundo<b>Viaje</b></a><nav><a href="index.html">Inicio</a><a href="alojamientos.html">Alojamientos</a><a href="amigos.html">Amigos y recomendaciones</a><a href="reserva.html">Mi reserva</a></nav><a class="btn sm" href="registro.html">Crear cuenta</a></div></header>
 <main><form class="form card pad"><h1>Iniciar sesión</h1><p class="sub">Entra para ver tus reservas y a tus amigos viajeros.</p>
-<label>Correo electrónico<input type="email" required placeholder="correo@ejemplo.com"></label><label>Contraseña<input type="password" required placeholder="••••••••" autocomplete="off"></label>
-<p style="margin-top:12px;font-size:13px;color:var(--coral)">¿Olvidaste tu contraseña?</p><button class="btn full">Iniciar sesión</button><p class="nota">Si no tienes una cuenta, dale click al botón de arriba</p><p id="ok" class="ok" hidden>Demostración: el inicio de sesión es simulado.</p></form></main>
+<label>Correo electrónico<input name="correo" type="email" required placeholder="correo@ejemplo.com"></label><label>Contraseña<input name="password" type="password" required placeholder="••••••••" autocomplete="current-password"></label>
+<p style="margin-top:12px;font-size:13px;color:var(--coral)">¿Olvidaste tu contraseña?</p><button class="btn full">Iniciar sesión</button><p class="nota">Si no tienes una cuenta, dale click al botón de arriba</p><p id="error" class="error" hidden></p><p id="ok" class="ok" hidden></p></form></main>
 <footer>MundoViaje · Práctica "Diseñando con NoSQL" · Bases de Datos No Convencionales<br><a href="modelos.html">Ver modelos de datos</a></footer>
-<script>document.querySelector('form').onsubmit=e=>{e.preventDefault();document.getElementById('ok').hidden=false;e.target.reset()}</script></body></html>
+<script>
+const f=document.querySelector('form'),err=document.getElementById('error'),ok=document.getElementById('ok');
+const s=Auth.actual();if(s){ok.textContent=`Ya iniciaste sesión como ${s.nombre}.`;ok.hidden=false}
+f.onsubmit=async e=>{e.preventDefault();err.hidden=true;
+ try{await Auth.login(f.correo.value,f.password.value);location.href='index.html'}
+ catch(x){err.textContent=x.message;err.hidden=false;f.password.value=''}};
+</script></body></html>
