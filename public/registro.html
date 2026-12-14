@@ -4,7 +4,6 @@
 <main><form class="form card pad"><h1>Crear cuenta</h1><p class="sub">Guarda tus reservas y sigue a tus amigos viajeros.</p>
 <label>Nombre completo<input name="nombre" required placeholder="Robert Pérez"></label><label>Correo electrónico<input name="correo" type="email" required placeholder="correo@ejemplo.com"></label><label>Contraseña<input name="password" type="password" required minlength="6" placeholder="••••••••" autocomplete="new-password"></label><label>País de origen<select name="pais"><option>México<option>Argentina<option>Colombia<option>España</select></label>
 <button class="btn full">Crear cuenta</button><p id="error" class="error" hidden></p></form></main>
-<footer>MundoViaje · Práctica "Diseñando con NoSQL" · Bases de Datos No Convencionales<br><a href="modelos.html">Ver modelos de datos</a></footer>
 <script>
 const f=document.querySelector('form'),err=document.getElementById('error');
 f.onsubmit=async e=>{e.preventDefault();err.hidden=true;
